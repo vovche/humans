@@ -128,6 +128,36 @@ const FUN = Object.fromEntries(
     ];
   }),
 );
+const UNIFORM = {
+  man: {},
+  woman: {},
+}; // adults only
+for (const w of ['man', 'woman']) {
+  UNIFORM[w] = {
+    soldier: {
+      top: { id: 'combat_shirt', color: '#ffffff', pattern: 'mm14' },
+      outer: { id: 'vest', color: '#7b6a4c', color2: '#5e5238' },
+      bottom: { id: 'cargo', color: '#ffffff', pattern: 'mm14' },
+      shoes: { id: 'boots', color: '#6b5a40', color2: '#3b3226' },
+      gloves: { id: 'fingerless', color: '#3b3226', color2: '#3b3226' },
+      hat: { id: 'combat_helmet', color: '#6a7447', color2: '#4a4a36' },
+      back: { id: 'backpack', color: '#6b5a40', color2: '#3b3226' },
+    },
+    police: {
+      top: { id: 'shirt', color: '#8fa7bf', color2: '#ffffff' },
+      outer: {
+        id: 'vest',
+        color: '#16233a',
+        color2: '#16233a',
+        print: { text: 'ПОЛІЦІЯ', color: '#ffffff', color2: '#16233a' },
+      },
+      bottom: { id: 'cargo', color: '#16233a' },
+      shoes: { id: 'boots', color: '#15151a', color2: '#15151a' },
+      hat: { id: 'cap', color: '#16233a', color2: '#16233a' },
+      neck: { id: 'tie', color: '#16233a', color2: '#16233a' },
+    },
+  };
+}
 const BEACH = {
   woman: {
     summer: {
@@ -143,7 +173,9 @@ const BEACH = {
     swim: { top: null, bottom: { id: 'swimbriefs', color: '#1f4e79' }, shoes: null },
   },
 }; // adults only
-const PRESETS = Object.fromEntries(WHO.map((w) => [w, { everyday: own(DEFAULTS[w]), ...FUN[w], ...BEACH[w] }]));
+const PRESETS = Object.fromEntries(
+  WHO.map((w) => [w, { everyday: own(DEFAULTS[w]), ...FUN[w], ...BEACH[w], ...UNIFORM[w] }]),
+);
 const PLAIN = { print: null, printBack: null, pattern: null };
 const dress = (p) => {
   const q = { ...NOTHING, ...p };

@@ -405,7 +405,19 @@ def build(c, out, clips=None, sims=None, dens=0.62, log=print):
     helper(np.isin(mh.FG, ["helper-upper-teeth", "helper-lower-teeth"]), "teeth", mat["teeth"])
     helper(mh.FG == "helper-tongue", "tongue", mat["tongue"])
     # ---- garments
-    PRINT = ("tee", "longsleeve", "hoodie", "tank", "oversize", "herosuit", "jacket", "haori")
+    PRINT = (
+        "tee",
+        "longsleeve",
+        "hoodie",
+        "tank",
+        "oversize",
+        "herosuit",
+        "jacket",
+        "haori",
+        "combat_shirt",
+        "field_jacket",
+        "vest",
+    )
 
     def put_print(slot_, item, pr):
         ms = {0: g.material(slot_, rough=0.8, alpha="BLEND", double=True)}
@@ -424,20 +436,27 @@ def build(c, out, clips=None, sims=None, dens=0.62, log=print):
         "oversize": ["arms_part"],
         "herosuit": ["arms", "forearms"],
         "haori": ["arms"],
+        "combat_shirt": ["arms", "forearms"],
+        "field_jacket": ["arms", "forearms"],
+        "cargo": ["thighs", "shins"],
     }
-    for k_ in ("tee", "longsleeve", "hoodie", "shirt", "tank", "under_top", "oversize", "herosuit"):
+    for k_ in ("tee", "longsleeve", "hoodie", "shirt", "tank", "under_top", "oversize", "herosuit", "combat_shirt"):
         hides[k_] = hides.get(k_, []) + ["chest", "belly"]
-    for k_ in ("jeans", "sweatpants", "leggings", "shorts", "skirt", "under_bottom", "under_slip", "baggy"):
+    for k_ in ("jeans", "sweatpants", "leggings", "shorts", "skirt", "under_bottom", "under_slip", "baggy", "cargo"):
         hides[k_] = hides.get(k_, []) + ["hips"]
     hides = {k_: [h for h in x if adult or h not in ("chest", "belly", "hips")] for k_, x in hides.items()}
     hides.update(swim.HIDES)
-    slotn = {"jacket": "outer", "haori": "outer"}
+    slotn = {"jacket": "outer", "haori": "outer", "field_jacket": "outer", "vest": "outer"}
     bm = {k: M[k] for k in ("weight", "muscle") if k in M}
     cache = sims if sims is not None else {}
     if adult:
         G.DEF.update({k: (None, o) for k, o in swim.DEF.items()})
         ST = swim.make()
-    names = [n for n in G.TOPO if not (c == "man" and n == "under_top") and n not in swim.DEF] + swim.FOR.get(c, [])
+    names = [
+        n
+        for n in G.TOPO
+        if not (c == "man" and n == "under_top") and n not in swim.DEF and (adult or n not in G.ADULT_ONLY)
+    ] + swim.FOR.get(c, [])
     if adult:
         G.TOPO.update(ST)
     for n in names:

@@ -454,6 +454,65 @@ def headwear(B):
     O.add(lip, acc.grid(n, 2)[:, ::-1], 2)
     v, f, sl = O.get()
     out.append(Part("hat", "helmet", v, f, head(len(v)), sl))
+    # combat helmet: a deep shell that reaches the ears, a front mount and two side rails
+    z0 = S["ez"] + S["h"] * 0.18
+    c = np.array([0, (p[p[:, 2] > z0][:, 1].max() + p[p[:, 2] > z0][:, 1].min()) / 2, z0])
+    r, d = acc.ring_r(p, z0 + 0.010, c, n)
+    r = r + 0.024 * k
+    top = S["top"] - z0 + 0.030 * k
+    lift = -d[:, 1]
+    rows = []
+    for a_ in np.sin(np.linspace(0, 1, 13) * np.pi / 2)[:-1]:
+        q = (1 - a_**2.1) ** (1 / 2.1)
+        flare = 1 + 0.045 * np.clip(1 - a_ * 6, 0, 1) * (1 + 0.8 * np.abs(d[:, 0]))  # the rim stands off at the sides
+        rows.append(
+            np.c_[
+                c[:2] + d * (r * q * flare)[:, None],
+                z0 + top * a_ + (0.07 * lift * r - 0.010 * k * np.abs(d[:, 0]) ** 3) * (1 - a_),
+            ]
+        )
+    m_ = len(rows)
+    v = np.r_[np.concatenate(rows), [[c[0], c[1], z0 + top]]]
+    f = np.r_[acc.grid(n, m_), [[(m_ - 1) * n + j, (m_ - 1) * n + (j + 1) % n, m_ * n] for j in range(n)]]
+    O = acc.P().add(v, f, 0)
+    lip = np.r_[rows[0], c + (rows[0] - c) * [0.93, 0.93, 1] + [0, 0, 0.004 * k]]
+    O.add(lip, acc.grid(n, 2)[:, ::-1], 2)
+    i0 = int(np.argmin(np.abs(np.arctan2(d[:, 0], -d[:, 1]))))  # the point straight ahead
+    fr = rows[0][i0] + [0, -0.006 * k, 0.050 * k]
+    a, b = rounded_box(fr, [0.036 * k, 0.012 * k, 0.026 * k], (2, 2), 8, 6)
+    O.add(a, b, 1)
+    for s_ in (1, -1):
+        j = int(np.argmin(np.abs(d[:, 0] - s_) + np.abs(d[:, 1])))
+        a, b = rounded_box(rows[2][j] + [s_ * 0.004 * k, 0, 0.012 * k], [0.008 * k, 0.040 * k, 0.012 * k], (2, 2), 8, 6)
+        O.add(a, b, 1)
+    v, f, sl = O.get()
+    out.append(Part("hat", "combat_helmet", v, f, head(len(v)), sl))
+    # beret: a flat soft disc pulled to one side, with a band
+    z0 = S["ez"] + S["h"] * 0.40
+    c = np.array([0, (p[p[:, 2] > z0][:, 1].max() + p[p[:, 2] > z0][:, 1].min()) / 2, z0])
+    r, d = acc.ring_r(p, z0 + 0.010, c, n)
+    r = r + 0.014 * k
+    rows = []
+    band_ = np.c_[c[:2] + d * (r * 0.995)[:, None], np.full(n, z0 - 0.012 * k) + 0.10 * lift * r]
+    rows.append(band_)
+    for a_ in np.linspace(0, 1, 9):
+        puff = 1 + 0.30 * np.sin(np.pi * min(a_ * 1.5, 1)) ** 0.8
+        rr = r * puff * (1 - 0.72 * a_**2.4)
+        z_ = z0 + (0.016 + 0.052 * np.sin(a_ * np.pi / 2)) * k * 1.0
+        rows.append(
+            np.c_[
+                c[:2] + d * rr[:, None] + np.c_[(0.020 * k * a_) * np.ones(n), np.zeros(n)],
+                z_ + 0.07 * lift * r * (1 - a_) - 0.028 * k * d[:, 0] * (0.4 + a_),
+            ]
+        )
+    v = np.r_[np.concatenate(rows), [rows[-1].mean(0)]]
+    f = np.r_[
+        acc.grid(n, len(rows)),
+        [[(len(rows) - 1) * n + j, (len(rows) - 1) * n + (j + 1) % n, len(rows) * n] for j in range(n)],
+    ]
+    O = acc.P().add(v, f[: n * 2], 1).add(v, f[n * 2 :], 0)
+    v, f, sl = O.get()
+    out.append(Part("hat", "beret", v, f, head(len(v)), sl))
     return out
 
 

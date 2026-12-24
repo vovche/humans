@@ -13,14 +13,15 @@ export type TopId =
   | 'bandeau'
   | 'croptop'
   | 'camisole'
-  | 'swimsuit';
+  | 'swimsuit'
+  | 'combat_shirt';
 /** bikini: woman; trunks: man; swimbriefs: both adults */
 export type BottomId =
-  'jeans' | 'sweatpants' | 'leggings' | 'shorts' | 'skirt' | 'baggy' | 'bikini' | 'swimbriefs' | 'trunks';
+  'jeans' | 'sweatpants' | 'leggings' | 'shorts' | 'skirt' | 'baggy' | 'bikini' | 'swimbriefs' | 'trunks' | 'cargo';
 export type PrintId = '67' | 'hero67' | 'comet' | 'npc' | '404' | 'afk' | 'gg' | 'cat' | 'capy' | 'ramen';
 /** A ready print, or your own text (up to 4 lines) */
 export type Print = PrintId | { id?: PrintId | null; text?: string | null; color?: string; color2?: string } | null;
-export type PatternId = 'stripes' | 'checks' | 'dots' | 'stars' | 'hearts' | 'waves' | 'camo';
+export type PatternId = 'stripes' | 'checks' | 'dots' | 'stars' | 'hearts' | 'waves' | 'camo' | 'mm14';
 export type Pattern = PatternId | { id: PatternId; color?: string; scale?: number } | null;
 export interface Item {
   id: string;

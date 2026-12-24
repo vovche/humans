@@ -33,6 +33,7 @@
                 "bandeau",
                 "bikini",
                 "camisole",
+                "combat_shirt",
                 "croptop",
                 "herosuit",
                 "hoodie",
@@ -192,6 +193,7 @@
                     "dots",
                     "stars",
                     "hearts",
+                    "mm14",
                     "waves",
                     "camo"
                   ]
@@ -207,6 +209,7 @@
                         "dots",
                         "stars",
                         "hearts",
+                        "mm14",
                         "waves",
                         "camo"
                       ]
@@ -238,8 +241,10 @@
           "properties": {
             "id": {
               "enum": [
+                "field_jacket",
                 "haori",
-                "jacket"
+                "jacket",
+                "vest"
               ]
             },
             "color": {
@@ -326,6 +331,7 @@
                     "dots",
                     "stars",
                     "hearts",
+                    "mm14",
                     "waves",
                     "camo"
                   ]
@@ -341,6 +347,7 @@
                         "dots",
                         "stars",
                         "hearts",
+                        "mm14",
                         "waves",
                         "camo"
                       ]
@@ -374,6 +381,7 @@
               "enum": [
                 "baggy",
                 "bikini",
+                "cargo",
                 "jeans",
                 "leggings",
                 "shorts",
@@ -403,6 +411,7 @@
                     "dots",
                     "stars",
                     "hearts",
+                    "mm14",
                     "waves",
                     "camo"
                   ]
@@ -418,6 +427,7 @@
                         "dots",
                         "stars",
                         "hearts",
+                        "mm14",
                         "waves",
                         "camo"
                       ]
@@ -487,9 +497,11 @@
             "id": {
               "enum": [
                 "beanie",
+                "beret",
                 "bucket",
                 "cap",
                 "catears",
+                "combat_helmet",
                 "crown",
                 "fedora",
                 "headphones",

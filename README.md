@@ -6,7 +6,7 @@ Customisable, animated 3D people for [Babylon.js](https://www.babylonjs.com/): a
 
 ![The demo: character creator with a live 3D preview](docs/preview.jpg)
 
-- **Looks:** 13 hairstyles, clothes, shoes, hats, glasses, gloves, masks, scarves, capes, backpacks and bags, 34–35 face sliders, makeup, any skin, hair or fabric colour. Beachwear for the adults.
+- **Looks:** 13 hairstyles, clothes, shoes, hats, glasses, gloves, masks, scarves, capes, backpacks and bags, 34–35 face sliders, makeup, any skin, hair or fabric colour. Beachwear, a Ukrainian-style pixel camouflage uniform and a police uniform for the adults.
 - **Prints:** 67, NPC, 404, a sleepy capybara and more, or your own text, on shirts, capes, backpacks and shoppers. Seven patterns. All artwork is original.
 - **Motion:** 56 clips for adults and 42 for children, computed for each skeleton: walking, running, crawling, gestures (the 6-7 one too), dances, fighting and car scenes (the last two for adults only).
 - **Transport:** a motorcycle, a bicycle whose pedals follow the speed, and an electric scooter with its own stance; all three fit themselves to the rider. Plus a car with a carjacking scene. The car and the motorcycle are for adults.

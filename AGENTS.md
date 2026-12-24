@@ -37,13 +37,14 @@ Look up item, clip and slider ids in `catalog.json`. Do not guess them, and do n
 
 ## Rules that must hold
 
-1. **Adults only:** swimwear, light tops, bare torso, fight clips, car clips and the motorcycle clip exist only for `man` and `woman`. Never add them to `girl` or `boy`, and never add an option that undresses a child. The children keep their built-in base layer. A test enforces this.
+1. **Adults only:** swimwear, light tops, bare torso, fight clips, car clips and the motorcycle clip exist only for `man` and `woman`. Never add them (or the uniforms: `combat_shirt`, `field_jacket`, `vest`, `cargo`, `combat_helmet`, `beret`) to `girl` or `boy`, and never add an option that undresses a child. The children keep their built-in base layer. A test enforces this.
 2. **No nudity:** the body mesh has permanent cut-outs under the smallest swimsuit (`build/swim.py`, `torso`). Every new swimwear item must cover them. Do not fill them in.
 3. **Two languages:** every visible string goes through `t()` or `name()` and exists in both `en` and `uk`. English is the default. Ukrainian is chosen when the browser lists Ukrainian or Russian.
 4. **Relative paths:** the same files are served from a subfolder on GitHub Pages. Never start a path with `/`.
 5. **Licences:** files ending in `_muscles` or `_skeleton` are CC BY-SA 2.1 JP. Keep their attribution on the page and in `THIRD_PARTY_NOTICES.md`.
 6. **Original designs only:** no characters, costumes, emblems or logos from films, games, comics or anime. Genre is fine (a caped hero, spiky hair, a haori with a traditional wave pattern); a recognisable character is not.
-7. **File size:** keep each file under 50 MB; GitHub rejects files over 100 MB.
+7. **Uniforms:** the camouflage (`mm14` in `babylon/prints.js`) and the police look are our own drawings in the manner of real ones. Do not add official emblems, ranks, unit patches or badges of the Armed Forces of Ukraine or the National Police; plain text such as `ПОЛІЦІЯ` is fine.
+8. **File size:** keep each file under 50 MB; GitHub rejects files over 100 MB.
 
 ## Things that surprise people
 

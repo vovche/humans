@@ -239,6 +239,37 @@ export const PATTERNS = {
       x.restore();
     }
   },
+  /** Pixel camouflage in the manner of the Ukrainian MM-14. Fixed four-colour palette, tiles seamlessly; colours are ignored. */
+  mm14(x) {
+    const N = 64,
+      C = S / N,
+      cell = Array.from({ length: N }, () => Array(N).fill(0));
+    let seed = 1414;
+    const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296,
+      at = (a, b) => ((a % N) + N) % N;
+    for (const [c, n, len] of [
+      [2, 46, 8],
+      [1, 60, 7],
+      [3, 54, 3],
+    ])
+      for (let i = 0; i < n; i++) {
+        let a = Math.floor(rnd() * N),
+          b = Math.floor(rnd() * N);
+        for (let k = 0, m = 3 + Math.floor(rnd() * len); k < m; k++) {
+          const w = rnd() < 0.5 ? 2 : 1,
+            h = w === 2 ? (rnd() < 0.5 ? 2 : 1) : 2;
+          for (let p = 0; p < w; p++) for (let q = 0; q < h; q++) cell[at(a + p)][at(b + q)] = c;
+          if (rnd() < 0.5) a += rnd() < 0.5 ? 2 : -2;
+          else b += rnd() < 0.5 ? 2 : -2;
+        }
+      }
+    const palette = ['#a9a07c', '#6d774a', '#6b5840', '#3a3f2e'];
+    for (let i = 0; i < N; i++)
+      for (let j = 0; j < N; j++) {
+        x.fillStyle = palette[cell[i][j]];
+        x.fillRect(i * C, j * C, C + 0.5, C + 0.5);
+      }
+  },
   waves(x, b) {
     x.strokeStyle = b;
     x.lineWidth = 9;

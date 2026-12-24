@@ -25,7 +25,7 @@ python3 ride.py                            # motorcycle, bicycle, scooter, vehic
 cd .. && npm run catalog && npm test
 ```
 
-`pack.py` takes one to two minutes per character. The order matters: `pack.py` and `car.py` read what `clips.py` writes. Light models come from `simplify.py`.
+`pack.py` takes one to two minutes per character. It caches simulated cloth in `.work/sims.pkl`: delete that file after you change the cut or the looseness of a garment. The order matters: `pack.py` and `car.py` read what `clips.py` writes. Light models come from `simplify.py`.
 
 ## Scripts
 

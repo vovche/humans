@@ -259,6 +259,14 @@ DEF = {  # name: (mesh, loose offset mm at torso/arms/legs, sim, slot, hides)
         lambda: trimmed(cut(TI, neck=(0.12, 0.0, 0.5), sleeve=1.62, hem=0.13, open=1)),
         dict(o=34, arm=20, sim=0, open=1, wide=0.050),
     ),
+    # uniforms, adults only (see ADULT_ONLY)
+    "combat_shirt": (lambda: cut(TI, neck=(0.075, 0.015, 0.5), sleeve=1.93, hem=0.0), dict(o=10, arm=9, sim=1)),
+    "field_jacket": (
+        lambda: cut(TI, neck=(0.06, 0.0, 0.5), sleeve=1.95, hem=0.03, open=1),
+        dict(o=30, arm=17, sim=0, open=1),
+    ),
+    "vest": (lambda: cut(TI, neck=(0.13, 0.05, 0.5), tank=0.90, hem=-0.07), dict(o=13, arm=6, sim=0)),
+    "cargo": (lambda: cut(TI, top=0.10, hem=2.02), dict(o=9, leg=26, sim=1, pin=1)),
     "baggy": (lambda: cut(TI, top=0.10, hem=2.03), dict(o=7, leg=36, ramp=(0.22, 0.75), sim=1, pin=1)),
     "jeans": (lambda: cut(TI, top=0.10, hem=2.02), dict(o=7, leg=16, sim=1, pin=1)),
     "sweatpants": (lambda: cut(TI, top=0.13, hem=1.97), dict(o=11, leg=22, sim=1, pin=1)),
@@ -365,7 +373,20 @@ def shape(name, v, H, scale):
     return q
 
 
-TOPS = ("tee", "longsleeve", "hoodie", "shirt", "tank", "jacket", "camisole", "oversize", "haori")
+TOPS = (
+    "tee",
+    "longsleeve",
+    "hoodie",
+    "shirt",
+    "tank",
+    "jacket",
+    "camisole",
+    "oversize",
+    "haori",
+    "combat_shirt",
+    "field_jacket",
+)
+ADULT_ONLY = ("combat_shirt", "field_jacket", "vest", "cargo")
 
 
 def collider(v, bt, top, scale):
@@ -398,7 +419,11 @@ def finish(name, q, f, uv, scale):
     src = [np.arange(len(q))]
     c = len(q)
     Ls = [l for l in loops(f) if len(l) > 12]
-    name, own = {"oversize": "tee"}.get(name, name), name
+    name, own = (
+        {"oversize": "tee", "combat_shirt": "shirt", "field_jacket": "jacket", "vest": "tank"}.get(name, name),
+        name,
+    )
+    kind = own
     band = {"tee": 2, "longsleeve": 2, "hoodie": 3, "shirt": 1, "jacket": 2, "tank": 2}.get(name, 1)
     A = adj(f, len(q))
     t = 0.0035 * scale
@@ -514,6 +539,57 @@ def finish(name, q, f, uv, scale):
                 np.array([[0, 1 + (j + 1) % 10, 1 + j] for j in range(10)])[:, ::-1],
                 1,
             )
+
+    def box(c, ax, half):
+        "a flat box; ax = right, up, out (unit rows), half = half sizes; faces point away from the centre"
+        cs = np.array([[a, b, d] for a in (-1, 1) for b in (-1, 1) for d in (-1, 1)], float)
+        v = c + (cs * half) @ ax
+        tri = []
+        for i in range(3):
+            j, k = (i + 1) % 3, (i + 2) % 3
+            for sgn in (-1, 1):
+                a = [x for x in range(8) if cs[x, i] == sgn]
+                a.sort(key=lambda x: np.arctan2(cs[x, j], cs[x, k]))
+                tri += [[a[0], a[1], a[2]], [a[0], a[2], a[3]]]
+        tri = np.array(tri)
+        nrm = np.cross(v[tri[:, 1]] - v[tri[:, 0]], v[tri[:, 2]] - v[tri[:, 0]])
+        flip = ((v[tri].mean(1) - c) * nrm).sum(1) < 0
+        tri[flip] = tri[flip][:, ::-1]
+        part(v, tri, 1)
+
+    def front(x0, z0, w=0.012):
+        "front surface point of the garment at (x0, z0), y towards the front"
+        s_ = q[(np.abs(q[:, 0] - x0) < w * scale) & (np.abs(q[:, 2] - z0) < w * scale) & (q[:, 1] < q[:, 1].mean())]
+        return None if len(s_) == 0 else np.array([x0, s_[:, 1].min() - 0.0025 * scale, z0])
+
+    ax_front = np.array([[1.0, 0, 0], [0, 0, 1.0], [0, -1.0, 0]])
+    zc = cen[2]
+    if kind in ("combat_shirt", "field_jacket") or own in ("combat_shirt", "field_jacket"):
+        for s_ in (-1, 1):  # chest pockets with flaps
+            p_ = front(s_ * 0.085 * scale, zc - 0.17 * scale)
+            if p_ is not None:
+                box(p_, ax_front, [0.030 * scale, 0.032 * scale, 0.0035 * scale])
+                p2 = front(s_ * 0.085 * scale, zc - 0.140 * scale)
+                if p2 is not None:
+                    box(p2 + [0, -0.001 * scale, 0], ax_front, [0.032 * scale, 0.010 * scale, 0.0045 * scale])
+    if own == "vest":  # pouches across the front
+        for x_ in (-0.070, 0.0, 0.070):
+            p_ = front(x_ * scale, zc - 0.29 * scale)
+            if p_ is not None:
+                box(p_, ax_front, [0.028 * scale, 0.036 * scale, 0.010 * scale])
+    if own == "cargo":  # thigh pockets
+        ztop = q[:, 2].max()
+        zc2 = ztop - 0.26 * scale
+        for s_ in (-1, 1):
+            sl_ = q[(np.abs(q[:, 2] - zc2) < 0.012 * scale) & (q[:, 0] * s_ > 0.04 * scale)]
+            if len(sl_) < 4:
+                continue
+            xo = (sl_[:, 0] * s_).max()
+            side = sl_[sl_[:, 0] * s_ > xo - 0.03 * scale]
+            c_ = np.array([s_ * (xo + 0.004 * scale), side[:, 1].mean(), zc2])
+            ax = np.array([[0, 1.0, 0], [0, 0, 1.0], [s_ * 1.0, 0, 0]])
+            box(c_, ax, [0.040 * scale, 0.050 * scale, 0.0075 * scale])
+            box(c_ + [s_ * 0.001 * scale, 0, 0.040 * scale], ax, [0.042 * scale, 0.012 * scale, 0.0095 * scale])
     return np.concatenate(V), np.concatenate(F), np.concatenate(U), np.concatenate(S), np.concatenate(src)
 
 

@@ -3,7 +3,21 @@ import { fileURLToPath } from 'node:url';
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const CHARACTERS = ['man', 'woman', 'girl', 'boy'];
 export const ADULTS = ['man', 'woman'];
-export const ADULT_ONLY_ITEMS = ['bikini', 'bandeau', 'croptop', 'camisole', 'swimsuit', 'swimbriefs', 'trunks'];
+export const ADULT_ONLY_ITEMS = [
+  'bikini',
+  'bandeau',
+  'croptop',
+  'camisole',
+  'swimsuit',
+  'swimbriefs',
+  'trunks',
+  'combat_shirt',
+  'field_jacket',
+  'vest',
+  'cargo',
+  'combat_helmet',
+  'beret',
+];
 export const ADULT_ONLY_CLIPS = [
   'boxing',
   'punch',

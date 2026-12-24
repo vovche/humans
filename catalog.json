@@ -32,6 +32,7 @@
     "dots",
     "stars",
     "hearts",
+    "mm14",
     "waves",
     "camo"
   ],
@@ -42,11 +43,14 @@
       "hoodie",
       "tank",
       "oversize",
-      "herosuit"
+      "herosuit",
+      "combat_shirt"
     ],
     "outer": [
       "jacket",
-      "haori"
+      "haori",
+      "field_jacket",
+      "vest"
     ],
     "back": [
       "cape",
@@ -77,13 +81,17 @@
           "shirt",
           "tank",
           "oversize",
-          "herosuit"
+          "herosuit",
+          "combat_shirt"
         ],
         "outer": [
           "jacket",
-          "haori"
+          "haori",
+          "field_jacket",
+          "vest"
         ],
         "bottom": [
+          "cargo",
           "baggy",
           "jeans",
           "sweatpants",
@@ -125,6 +133,8 @@
           "headphones",
           "crown",
           "helmet",
+          "combat_helmet",
+          "beret",
           "cap",
           "beanie",
           "fedora",
@@ -383,6 +393,10 @@
           "seconds": 1.2,
           "loop": false
         },
+        "six_seven": {
+          "seconds": 3.4,
+          "loop": false
+        },
         "drive": {
           "seconds": 4,
           "loop": true
@@ -401,10 +415,6 @@
         },
         "car_exit": {
           "seconds": 4.7333,
-          "loop": false
-        },
-        "six_seven": {
-          "seconds": 3.4,
           "loop": false
         },
         "ride_wait": {
@@ -462,6 +472,7 @@
           "tank",
           "oversize",
           "herosuit",
+          "combat_shirt",
           "bikini",
           "bandeau",
           "croptop",
@@ -470,9 +481,12 @@
         ],
         "outer": [
           "jacket",
-          "haori"
+          "haori",
+          "field_jacket",
+          "vest"
         ],
         "bottom": [
+          "cargo",
           "baggy",
           "jeans",
           "sweatpants",
@@ -514,6 +528,8 @@
           "headphones",
           "crown",
           "helmet",
+          "combat_helmet",
+          "beret",
           "cap",
           "beanie",
           "fedora",
@@ -772,6 +788,10 @@
           "seconds": 1.2,
           "loop": false
         },
+        "six_seven": {
+          "seconds": 3.4,
+          "loop": false
+        },
         "drive": {
           "seconds": 4,
           "loop": true
@@ -790,10 +810,6 @@
         },
         "car_exit": {
           "seconds": 4.7333,
-          "loop": false
-        },
-        "six_seven": {
-          "seconds": 3.4,
           "loop": false
         },
         "ride_wait": {
