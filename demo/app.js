@@ -390,6 +390,10 @@ const soon = (f) => {
   clearTimeout(t0);
   t0 = setTimeout(f, 60);
 };
+fetch('package.json')
+  .then((r) => r.json())
+  .then((j) => ($('ver').textContent = 'v' + j.version))
+  .catch(() => {});
 $('lang').onclick = () => {
   setLang(getLang() === 'en' ? 'uk' : 'en');
   applyStatic();

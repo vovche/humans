@@ -1,6 +1,6 @@
 {
   "name": "humans",
-  "version": "1.1.0",
+  "version": "0.1.0",
   "description": "Customisable, animated 3D people for Babylon.js: man, woman, girl and boy",
   "type": "module",
   "exports": {
