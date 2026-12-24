@@ -1,0 +1,25 @@
+{
+  "name": "humans",
+  "version": "1.1.0",
+  "description": "Customisable, animated 3D people for Babylon.js: man, woman, girl and boy",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./babylon/index.d.ts", "default": "./babylon/index.js" },
+    "./catalog.json": "./catalog.json",
+    "./models/*": "./models/*",
+    "./textures/*": "./textures/*"
+  },
+  "types": "./babylon/index.d.ts",
+  "scripts": {
+    "start": "npx --yes http-server -p 8080 -c600 -o /",
+    "test": "node --test tools/check.test.mjs",
+    "catalog": "node tools/catalog.mjs",
+    "format": "npx --yes prettier@3 --write babylon demo index.html"
+  },
+  "engines": { "node": ">=20" },
+  "peerDependencies": { "@babylonjs/core": ">=9", "@babylonjs/loaders": ">=9" },
+  "peerDependenciesMeta": { "@babylonjs/core": { "optional": true }, "@babylonjs/loaders": { "optional": true } },
+  "keywords": ["babylonjs", "avatar", "character", "glb", "gltf", "animation", "character-creator"],
+  "license": "CC-BY-NC-4.0",
+  "private": true
+}

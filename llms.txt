@@ -1,0 +1,23 @@
+# Humans
+
+> Customisable, animated 3D people (man, woman, girl, boy) for Babylon.js. Static ES modules and GLB models, no build step.
+
+Start with AGENTS.md. Valid ids are in catalog.json; do not guess them.
+
+## Docs
+
+- [AGENTS.md](AGENTS.md): commands, file map, rules that must hold
+- [docs/API.md](docs/API.md): AvatarLibrary, Avatar, Car, crowds
+- [docs/RECIPES.md](docs/RECIPES.md): add an outfit, a string, a garment, a clip; make a light model
+- [docs/PIPELINE.md](docs/PIPELINE.md): how models and textures are generated
+
+## Data
+
+- [catalog.json](catalog.json): characters, items, sliders, expressions, clips with durations
+- [schema/look.schema.json](schema/look.schema.json): JSON Schema of a character's look
+- [schema/look-example.json](schema/look-example.json): an example look
+
+## Optional
+
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): sources and licences of the models
+- [README.uk.md](README.uk.md): overview in Ukrainian

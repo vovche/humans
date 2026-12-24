@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.glb binary
+*.png binary
+*.jpg binary
+catalog.json linguist-generated
+schema/look.schema.json linguist-generated

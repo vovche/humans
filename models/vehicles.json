@@ -1,0 +1,1 @@
+{"fit": {"man": 1.0, "woman": 0.8554, "girl": 0.6924, "boy": 0.6571}, "metres_per_crank_turn": 4.4, "wheel_radius": {"bicycle": 0.335, "motorcycle": 0.315, "scooter": 0.112}, "wheelbase": {"bicycle": 1.1, "motorcycle": 1.46, "scooter": 1.01}}

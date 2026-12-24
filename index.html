@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>People for Babylon.js</title>
+    <meta
+      name="claude:search"
+      content="3D character creator for Babylon.js: a man, a woman, a girl and a boy. Change the face, hair, clothes, shoes, hats, glasses and skin colour, add bags, backpacks, capes, masks and gloves, print 67 or your own text on a shirt, dress as an original hero, dress the adults for the beach, play walks, fights, dances and gestures, tap the ground to walk, look at muscles and bones, and act out a carjacking with a red car. English and Ukrainian."
+    />
+    <meta name="description" content="Customisable, animated 3D people for Babylon.js: man, woman, girl and boy." />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap');
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f3b45c, #23262e);
+        --ink: light-dark(#2b1608, #f7ead8);
+        --panel: light-dark(#fff6e6, #17191f);
+        --acc: light-dark(#b3261e, #f2705c);
+        --on: light-dark(#fff6e6, #1a0b08);
+        --mut: light-dark(#6d4a26, #b9a995);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.4 Rubik,
+          system-ui,
+          sans-serif;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+        overflow: hidden;
+      }
+      #stage {
+        position: relative;
+        min-height: 0;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        outline: 0;
+        touch-action: none;
+      }
+      h1 {
+        position: absolute;
+        left: 16px;
+        top: 12px;
+        margin: 0;
+        font-size: clamp(20px, 4vw, 32px);
+        line-height: 1.05;
+        pointer-events: none;
+      }
+      #lang {
+        position: absolute;
+        right: 12px;
+        top: 8px;
+        background: var(--panel);
+      }
+      h1 {
+        right: 140px;
+      }
+      #info {
+        position: absolute;
+        left: 16px;
+        right: 130px;
+        top: clamp(38px, 7vw, 54px);
+        margin: 0;
+        font-size: 14px;
+        pointer-events: none;
+      }
+      #info i {
+        display: block;
+        height: 4px;
+        width: 0;
+        max-width: 260px;
+        background: var(--acc);
+        margin-top: 6px;
+      }
+      #ui {
+        background: var(--panel);
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        max-height: 46vh;
+        max-height: 46dvh;
+      }
+      .row {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 8px 16px;
+      }
+      #body {
+        overflow-y: auto;
+        height: clamp(150px, 27vh, 300px);
+        padding: 0 16px 10px;
+      }
+      button {
+        flex: none;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--ink) 9%, transparent);
+        color: var(--ink);
+        font:
+          500 15px Rubik,
+          system-ui,
+          sans-serif;
+        cursor: pointer;
+      }
+      button[aria-pressed='true'] {
+        background: var(--acc);
+        color: var(--on);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: -3px;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 10px 0 4px;
+        font-weight: 700;
+      }
+      .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      input[type='text'] {
+        min-height: 44px;
+        width: 150px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--ink) 9%, transparent);
+        color: var(--ink);
+        font:
+          500 16px Rubik,
+          system-ui,
+          sans-serif;
+      }
+      input[type='color'] {
+        width: 44px;
+        height: 44px;
+        padding: 3px;
+        border: 0;
+        border-radius: 10px;
+        background: color-mix(in srgb, var(--ink) 9%, transparent);
+        cursor: pointer;
+      }
+      .sw {
+        width: 44px;
+        padding: 0;
+        border: 3px solid transparent;
+      }
+      .sw[aria-pressed='true'] {
+        border-color: var(--ink);
+        background: var(--c);
+      }
+      #sl {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 0 16px;
+      }
+      label {
+        font-size: 14px;
+        display: block;
+      }
+      input[type='range'] {
+        width: 100%;
+        height: 30px;
+        accent-color: var(--acc);
+        display: block;
+      }
+      #cr {
+        margin: 0;
+        padding: 2px 16px 8px;
+        font-size: 13px;
+        color: var(--mut);
+      }
+      @media (min-width: 900px) {
+        body {
+          grid-template: minmax(0, 1fr) / minmax(0, 1fr) 400px;
+        }
+        #ui {
+          max-height: none;
+        }
+        #body {
+          height: auto;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="c" aria-label="3D scene" data-i18n-label="canvas"></canvas>
+      <h1 data-i18n="title">People for Babylon.js</h1>
+      <button id="lang" lang="uk">Українська</button>
+      <p id="info"><span>Loading…</span><i></i></p>
+    </div>
+    <section id="ui">
+      <div>
+        <div class="row" id="who"></div>
+        <div class="row" id="tabs" style="padding-top: 0"></div>
+      </div>
+      <div id="body"></div>
+      <p id="cr" data-i18n="credits">
+        Bodies: MakeHuman CC0. Motion: CMU Mocap. Muscles and bones: BodyParts3D © LSIDC, CC BY-SA 2.1 JP.
+      </p>
+    </section>
+    <script>
+      // Runs before any module: a page opened from disk may not load modules or models, so say so instead of waiting for ever.
+      {
+        const uk = (navigator.languages ?? []).some((l) => /^(uk|ru)\b/i.test(l)),
+          say = (e, u) => {
+            document.querySelector('#info span').textContent = uk ? u : e;
+          };
+        if (location.protocol === 'file:')
+          say(
+            'This page was opened straight from disk, so the browser will not let it load the models. Close it and run start.bat (Windows) or start.sh (Mac, Linux) in the same folder.',
+            'Сторінку відкрито просто з диска, тому браузер не дає їй завантажити моделі. Закрийте її та запустіть start.bat (Windows) або start.sh (Mac, Linux) з цієї ж папки.',
+          );
+        addEventListener(
+          'error',
+          (e) => {
+            if (e.target.tagName === 'SCRIPT' && location.protocol !== 'file:')
+              say(
+                'The Babylon.js library did not load. An internet connection is needed.',
+                'Не завантажилася бібліотека Babylon.js. Потрібен інтернет.',
+              );
+          },
+          true,
+        );
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/babylonjs@9.38.1/babylon.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.38.1/babylonjs.loaders.min.js"></script>
+    <script type="module" src="./demo/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+.src/
+.work/
+_site/
+node_modules/
+__pycache__/
+*.pyc
+.ruff_cache/
+.DS_Store
+.env

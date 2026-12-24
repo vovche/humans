@@ -1,0 +1,6 @@
+numpy
+scipy
+scikit-image
+fast-simplification
+trimesh
+pillow
