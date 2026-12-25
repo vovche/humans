@@ -225,6 +225,7 @@ const GROUPS = [
     ],
   ],
   ['dances', ['dance_salsa', 'dance_lambada', 'dance_charleston', 'dance_chicken', 'dance_moonwalk']],
+  ['boat', ['boat_board', 'row', 'boat_exit']],
 ];
 const SKINS = ['#f3cdb8', '#e8b799', '#d9a07c', '#bd8159', '#96603f', '#6d432c', '#4b2d20'],
   HAIRS = ['#15100e', '#3a2416', '#6b4024', '#a4622f', '#d2a35c', '#8c2f1c', '#8d8a88', '#3f6fb5'];

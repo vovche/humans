@@ -580,6 +580,9 @@ def build(c, out, clips=None, sims=None, dens=0.62, log=print):
                 put_print(slot_, nm, pr)
     # ---- gloves, masks, capes, bags
     for p_ in gear.everything(v, H, W, M, cloth)[0]:
+        # uniform headwear is for adults only, like the uniforms themselves
+        if not adult and p_.item in ("combat_helmet", "beret"):
+            continue
         n_ = G.normals(p_.v, p_.f)
         if p_.slot in ("gloves", "back", "neck", "mask"):
             sm = G.adj(p_.f, len(p_.v))

@@ -449,6 +449,18 @@
         "scooter_stop": {
           "seconds": 3.6333,
           "loop": false
+        },
+        "row": {
+          "seconds": 2,
+          "loop": true
+        },
+        "boat_board": {
+          "seconds": 2.6,
+          "loop": false
+        },
+        "boat_exit": {
+          "seconds": 2.6,
+          "loop": false
         }
       }
     },
@@ -844,6 +856,18 @@
         "scooter_stop": {
           "seconds": 3.6333,
           "loop": false
+        },
+        "row": {
+          "seconds": 2,
+          "loop": true
+        },
+        "boat_board": {
+          "seconds": 2.6,
+          "loop": false
+        },
+        "boat_exit": {
+          "seconds": 2.6,
+          "loop": false
         }
       }
     },
@@ -1168,6 +1192,18 @@
         "scooter_stop": {
           "seconds": 3.6333,
           "loop": false
+        },
+        "row": {
+          "seconds": 2,
+          "loop": true
+        },
+        "boat_board": {
+          "seconds": 2.6,
+          "loop": false
+        },
+        "boat_exit": {
+          "seconds": 2.6,
+          "loop": false
         }
       }
     },
@@ -1491,6 +1527,18 @@
         },
         "scooter_stop": {
           "seconds": 3.6333,
+          "loop": false
+        },
+        "row": {
+          "seconds": 2,
+          "loop": true
+        },
+        "boat_board": {
+          "seconds": 2.6,
+          "loop": false
+        },
+        "boat_exit": {
+          "seconds": 2.6,
           "loop": false
         }
       }
