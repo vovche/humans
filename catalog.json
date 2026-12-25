@@ -482,6 +482,18 @@
           "seconds": 3.2,
           "loop": false
         },
+        "swim_idle": {
+          "seconds": 1.6,
+          "loop": true
+        },
+        "swim": {
+          "seconds": 1.6,
+          "loop": true
+        },
+        "swim_fast": {
+          "seconds": 1.2,
+          "loop": true
+        },
         "eat_bite": {
           "seconds": 4.4,
           "loop": false
@@ -921,6 +933,18 @@
           "seconds": 3.2,
           "loop": false
         },
+        "swim_idle": {
+          "seconds": 1.6,
+          "loop": true
+        },
+        "swim": {
+          "seconds": 1.6,
+          "loop": true
+        },
+        "swim_fast": {
+          "seconds": 1.2,
+          "loop": true
+        },
         "eat_bite": {
           "seconds": 4.4,
           "loop": false
@@ -1289,6 +1313,18 @@
           "seconds": 3.2,
           "loop": false
         },
+        "swim_idle": {
+          "seconds": 1.6,
+          "loop": true
+        },
+        "swim": {
+          "seconds": 1.6,
+          "loop": true
+        },
+        "swim_fast": {
+          "seconds": 1.2,
+          "loop": true
+        },
         "eat_bite": {
           "seconds": 4.4,
           "loop": false
@@ -1656,6 +1692,18 @@
         "rub_wrists": {
           "seconds": 3.2,
           "loop": false
+        },
+        "swim_idle": {
+          "seconds": 1.6,
+          "loop": true
+        },
+        "swim": {
+          "seconds": 1.6,
+          "loop": true
+        },
+        "swim_fast": {
+          "seconds": 1.2,
+          "loop": true
         },
         "eat_bite": {
           "seconds": 4.4,
