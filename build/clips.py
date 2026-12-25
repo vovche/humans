@@ -19,6 +19,11 @@ MO = {
     "sit_stand": ("14_28", 0.9, 7.6, None, "relaxed", "stay"),
     "kick_ball": ("10_02", 0, 4.9, None, "relaxed", "stay"),
     "get_up": ("77_18", 0.35, 4.5, None, "open", "floor"),
+    # Run over: thrown on the back or on the face, and the way up from each.
+    "fall_back": ("90_18", 0.42, 1.75, None, "open", "floor"),
+    "fall_front": ("90_16", 3.45, 4.6, None, "open", "floor"),
+    "get_up_back": ("140_08", 0.9, 5.6, None, "open", "floor"),
+    "get_up_front": ("140_02", 0.7, 4.4, None, "open", "floor"),
     "wave": ("111_37", 0.1, 2.3, (0.7, 1.9), "open", "stay"),
     "wave_both": ("13_26", 0.4, 2.2, (0.6, 1.7), "open", "stay"),
     "dance_salsa": ("60_01", 8.4, 18.6, (3.5, 8.0), "relaxed", "stay"),
@@ -137,9 +142,9 @@ class Maker:
             a = np.arctan2(d[0], -d[1])
         else:
             a = np.median(np.unwrap(yaw(D[0]))[: max(5, len(root) // (1 if per else 6))])
-        if n == "get_up" or n == "knockdown":
+        if mode == "floor":
             p = rig.fk(D, root)
-            i = 0 if n == "knockdown" else -1
+            i = -1 if n.startswith("get_up") else 0
             a = yaw(D[0])[i]
         z = R.from_rotvec([0, 0, -a])
         D = [z * d for d in D]
@@ -190,7 +195,7 @@ class Maker:
             print(s.c, n, "loop", round(T / F, 2), "err", round(float(e), 3), "speed", round(sp, 2))
         else:
             root = root.copy()
-            root[:, :2] -= root[0 if n != "get_up" else -1, :2]
+            root[:, :2] -= root[-1 if n.startswith("get_up") else 0, :2]
         # smaller bodies move at a faster cadence (Froude similarity)
         r = s.lr**0.5
         if n == "crawl":
@@ -258,7 +263,7 @@ class Maker:
             O[n] = s.authored(T, True, l)
         for n, (T, l) in eating.scenes().items():
             O[n] = s.authored(T, loop=l)
-        for n in ("get_up", "carjack_npc", "car_exit", "dismount", "scooter_stop"):
+        for n in ("get_up", "get_up_back", "get_up_front", "carjack_npc", "car_exit", "dismount", "scooter_stop"):
             if n in O:
                 O[n] = s.settle(O[n], O["idle"])
         for n, c in O.items():

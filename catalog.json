@@ -272,6 +272,22 @@
           "seconds": 4.6667,
           "loop": false
         },
+        "fall_back": {
+          "seconds": 1.3333,
+          "loop": false
+        },
+        "fall_front": {
+          "seconds": 1.1333,
+          "loop": false
+        },
+        "get_up_back": {
+          "seconds": 5.2333,
+          "loop": false
+        },
+        "get_up_front": {
+          "seconds": 4.2333,
+          "loop": false
+        },
         "wave": {
           "seconds": 0.7333,
           "loop": true
@@ -723,6 +739,22 @@
           "seconds": 4.3667,
           "loop": false
         },
+        "fall_back": {
+          "seconds": 1.2333,
+          "loop": false
+        },
+        "fall_front": {
+          "seconds": 1.0333,
+          "loop": false
+        },
+        "get_up_back": {
+          "seconds": 4.8667,
+          "loop": false
+        },
+        "get_up_front": {
+          "seconds": 3.9667,
+          "loop": false
+        },
         "wave": {
           "seconds": 0.6667,
           "loop": true
@@ -1159,6 +1191,22 @@
           "seconds": 3.9667,
           "loop": false
         },
+        "fall_back": {
+          "seconds": 1.1,
+          "loop": false
+        },
+        "fall_front": {
+          "seconds": 0.9333,
+          "loop": false
+        },
+        "get_up_back": {
+          "seconds": 4.4333,
+          "loop": false
+        },
+        "get_up_front": {
+          "seconds": 3.6,
+          "loop": false
+        },
         "wave": {
           "seconds": 0.6,
           "loop": true
@@ -1537,6 +1585,22 @@
         },
         "get_up": {
           "seconds": 3.9,
+          "loop": false
+        },
+        "fall_back": {
+          "seconds": 1.0667,
+          "loop": false
+        },
+        "fall_front": {
+          "seconds": 0.9333,
+          "loop": false
+        },
+        "get_up_back": {
+          "seconds": 4.3333,
+          "loop": false
+        },
+        "get_up_front": {
+          "seconds": 3.5333,
           "loop": false
         },
         "wave": {
