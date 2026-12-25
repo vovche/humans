@@ -465,6 +465,18 @@
         "ladder_climb": {
           "seconds": 0.9,
           "loop": true
+        },
+        "eat_bite": {
+          "seconds": 4.4,
+          "loop": false
+        },
+        "eat_bowl": {
+          "seconds": 4.4,
+          "loop": false
+        },
+        "drink": {
+          "seconds": 4.4,
+          "loop": false
         }
       }
     },
@@ -876,6 +888,18 @@
         "ladder_climb": {
           "seconds": 0.9,
           "loop": true
+        },
+        "eat_bite": {
+          "seconds": 4.4,
+          "loop": false
+        },
+        "eat_bowl": {
+          "seconds": 4.4,
+          "loop": false
+        },
+        "drink": {
+          "seconds": 4.4,
+          "loop": false
         }
       }
     },
@@ -1216,6 +1240,18 @@
         "ladder_climb": {
           "seconds": 0.9,
           "loop": true
+        },
+        "eat_bite": {
+          "seconds": 4.4,
+          "loop": false
+        },
+        "eat_bowl": {
+          "seconds": 4.4,
+          "loop": false
+        },
+        "drink": {
+          "seconds": 4.4,
+          "loop": false
         }
       }
     },
@@ -1556,6 +1592,18 @@
         "ladder_climb": {
           "seconds": 0.9,
           "loop": true
+        },
+        "eat_bite": {
+          "seconds": 4.4,
+          "loop": false
+        },
+        "eat_bowl": {
+          "seconds": 4.4,
+          "loop": false
+        },
+        "drink": {
+          "seconds": 4.4,
+          "loop": false
         }
       }
     }

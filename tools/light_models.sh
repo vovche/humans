@@ -2,7 +2,7 @@
 # Rebuild every ready-made light model from the full ones: sh tools/light_models.sh
 set -e
 cd "$(dirname "$0")/.."
-RIDES=mount,dismount,ride_wait,bike_ride,scooter_start,scooter_stop,scooter_ride,ladder_climb
+RIDES=mount,dismount,ride_wait,bike_ride,scooter_start,scooter_stop,scooter_ride,ladder_climb,eat_bite,eat_bowl,drink
 for c in man woman girl boy; do
   r=$RIDES
   case $c in man | woman) r=$r,moto_ride ;; esac # the motorcycle is for adults
