@@ -466,6 +466,22 @@
           "seconds": 0.9,
           "loop": true
         },
+        "sit_bench": {
+          "seconds": 6.6,
+          "loop": true
+        },
+        "sit_eat": {
+          "seconds": 4.4,
+          "loop": false
+        },
+        "lie_bunk": {
+          "seconds": 6.6,
+          "loop": true
+        },
+        "rub_wrists": {
+          "seconds": 3.2,
+          "loop": false
+        },
         "eat_bite": {
           "seconds": 4.4,
           "loop": false
@@ -889,6 +905,22 @@
           "seconds": 0.9,
           "loop": true
         },
+        "sit_bench": {
+          "seconds": 6.6,
+          "loop": true
+        },
+        "sit_eat": {
+          "seconds": 4.4,
+          "loop": false
+        },
+        "lie_bunk": {
+          "seconds": 6.6,
+          "loop": true
+        },
+        "rub_wrists": {
+          "seconds": 3.2,
+          "loop": false
+        },
         "eat_bite": {
           "seconds": 4.4,
           "loop": false
@@ -1241,6 +1273,22 @@
           "seconds": 0.9,
           "loop": true
         },
+        "sit_bench": {
+          "seconds": 6.6,
+          "loop": true
+        },
+        "sit_eat": {
+          "seconds": 4.4,
+          "loop": false
+        },
+        "lie_bunk": {
+          "seconds": 6.6,
+          "loop": true
+        },
+        "rub_wrists": {
+          "seconds": 3.2,
+          "loop": false
+        },
         "eat_bite": {
           "seconds": 4.4,
           "loop": false
@@ -1592,6 +1640,22 @@
         "ladder_climb": {
           "seconds": 0.9,
           "loop": true
+        },
+        "sit_bench": {
+          "seconds": 6.6,
+          "loop": true
+        },
+        "sit_eat": {
+          "seconds": 4.4,
+          "loop": false
+        },
+        "lie_bunk": {
+          "seconds": 6.6,
+          "loop": true
+        },
+        "rub_wrists": {
+          "seconds": 3.2,
+          "loop": false
         },
         "eat_bite": {
           "seconds": 4.4,
