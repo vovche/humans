@@ -461,6 +461,10 @@
         "boat_exit": {
           "seconds": 2.6,
           "loop": false
+        },
+        "ladder_climb": {
+          "seconds": 0.9,
+          "loop": true
         }
       }
     },
@@ -868,6 +872,10 @@
         "boat_exit": {
           "seconds": 2.6,
           "loop": false
+        },
+        "ladder_climb": {
+          "seconds": 0.9,
+          "loop": true
         }
       }
     },
@@ -1204,6 +1212,10 @@
         "boat_exit": {
           "seconds": 2.6,
           "loop": false
+        },
+        "ladder_climb": {
+          "seconds": 0.9,
+          "loop": true
         }
       }
     },
@@ -1540,6 +1552,10 @@
         "boat_exit": {
           "seconds": 2.6,
           "loop": false
+        },
+        "ladder_climb": {
+          "seconds": 0.9,
+          "loop": true
         }
       }
     }

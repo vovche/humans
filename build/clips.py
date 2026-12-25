@@ -1,6 +1,6 @@
 """All animations for one character: mocap retargeted to its own skeleton, authored gestures, car scenes, per-character movement style."""
 
-import numpy as np, mh, author as A, boat, os, pickle, sys
+import numpy as np, mh, author as A, boat, ladder, os, pickle, sys
 from retarget import *
 from scipy.ndimage import gaussian_filter1d
 
@@ -254,7 +254,7 @@ class Maker:
                 O[n] = s.authored(T, True, l)
             O["carjack_npc"] = s.npc(O["carjack_npc"], O["get_up"])
         O.update(s.rides())
-        for n, (T, l) in boat.scenes(s.sol).items():
+        for n, (T, l) in {**boat.scenes(s.sol), **ladder.scenes(s.sol)}.items():
             O[n] = s.authored(T, True, l)
         for n in ("get_up", "carjack_npc", "car_exit", "dismount", "scooter_stop"):
             if n in O:
