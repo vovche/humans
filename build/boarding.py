@@ -43,7 +43,7 @@ def adapt(cabin, clip, names, times, turns, way):
     rotate(leg + "UpLeg", "x", -knee * crossing)
     rotate(leg + "Leg", "x", knee * crossing)
     if cabin == "front":
-        rotate("Hips", "y", -90 * inside)
+        rotate("Hips", "y", 90 * inside)
         way[:, 0] -= 0.28 * inside
         way[:, 2] += 0.07 * inside
     if guest:
