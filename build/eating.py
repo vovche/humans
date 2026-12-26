@@ -5,6 +5,7 @@ The game puts the food into the hands: the right one takes the bite, the spoon o
 one holds the bowl.
 """
 
+import numpy as np
 import author as A
 
 LENGTH_S = 4.4
@@ -22,16 +23,25 @@ def right(at, fingers, palm, **more):
 
 def track(keys):
     "Keys over the resting pose: (time, changes); what a key leaves out stays as at rest."
-    T = A.Track(LENGTH_S).key(0.0, **REST).key(LENGTH_S, **REST)
+    # The prop is already held on the first frame and remains held until it disappears.
+    T = A.Track(LENGTH_S)
     for t, changes in keys:
         T.key(t, **{**REST, **changes})
     return T
 
 
+def glass(angle, centre, pitch):
+    # Fingers point forward, palm inward. Roll about the palm normal to tip the rim.
+    a = np.radians(angle)
+    f = np.array([0, -np.cos(a), np.sin(a)])
+    p = np.array([1, 0, 0])
+    return right(centre - 0.15 * f - 0.085 * p, f, p, head=[0, pitch, 0])
+
+
 def bite():
-    hold = right([0.10, -0.55, -0.22], [0.6, -0.6, 0.3], [0.3, 0.2, 1], head=[0, 8, 0])
-    mouth = right([0.23, -0.34, 0.21], [0.55, 0.05, 0.85], [0.2, 1, 0], head=[0, 6, 0])
-    took = right([0.21, -0.44, 0.12], [0.55, -0.1, 0.8], [0.2, 1, 0], head=[0, -3, 0])
+    hold = glass(0, [0.19, -0.62, -0.22], 8)
+    mouth = glass(34, [0.395, -0.30, 0.14], 6)
+    took = glass(22, [0.32, -0.45, 0.09], -3)
     chew = lambda p: {**hold, "head": [0, p, 0]}
     return track(
         [
@@ -54,12 +64,18 @@ def bite():
 
 def bowl():
     holds = dict(
-        LH=[-0.20, -0.52, -0.30], Lf=[-0.55, -0.8, 0.05], Lp=[0, 0.05, 1], LF="open", Lw=[1.0],
+        LH=[-0.18, -0.48, -0.36], Lf=[-0.8, -0.6, 0], Lp=[0, 0, 1], LF="open", Lw=[1.0],
         LE=[0.8, 0.2, -0.6],
     )  # fmt: skip
-    over = dict(holds, **right([0.20, -0.55, -0.12], [0.55, -0.6, -0.4], [0, 0.1, -1]))
-    dip = dict(holds, **right([0.24, -0.53, -0.20], [0.55, -0.55, -0.55], [0.2, 0.1, -1]))
-    mouth = dict(holds, **right([0.22, -0.40, 0.19], [0.6, 0.25, 0.7], [0, 0.6, -0.6]))
+
+    def spoon(tip, direction):
+        f = A.unit(np.array(direction))
+        p = A.frame(f, np.array([0, 0, -1]))[:, 1]
+        return dict(holds, **right(tip - 0.40 * f - 0.045 * p, f, p))
+
+    over = spoon([0.49, -0.57, -0.03], [1, 0, -0.24])
+    dip = spoon([0.49, -0.57, -0.24], [1, -0.1, -0.64])
+    mouth = spoon([0.39, -0.24, 0.23], [0.78, 0.59, 0.21])
     keys = []
     for i in range(3):
         t = 0.4 + i * 1.3
@@ -67,18 +83,16 @@ def bowl():
             (t, {**over, "head": [0, 16, 0]}),
             (t + 0.22, {**dip, "head": [0, 18, 0]}),
             (t + 0.45, {**over, "head": [0, 12, 0]}),
-            (t + 0.80, {**mouth, "head": [0, 9, 0], "chest": [0, 4, 0]}),
+            (t + 0.80, {**mouth, "head": [0, 9, 0]}),
             (t + 1.00, {**mouth, "head": [0, 3, 0]}),
         ]
     return track(keys)
 
 
 def drink():
-    hold = right([0.08, -0.53, -0.22], [0.65, -0.7, 0.1], [0.75, 0.65, 0], head=[0, 0, 0])
-    sip = right([0.21, -0.36, 0.17], [0.7, -0.2, 0.55], [0.6, 0.7, -0.35], head=[0, -10, 0])
-    deep = right(
-        [0.23, -0.34, 0.25], [0.7, 0.0, 0.3], [0.3, 0.55, -0.75], head=[0, -19, 0], chest=[0, -5, 0]
-    )
+    hold = glass(0, [0.21, -0.61, -0.22], 6)
+    sip = glass(24, [0.395, -0.35, 0.105], -3)
+    deep = glass(60, [0.395, -0.38, 0.22], -14)
     return track(
         [
             (0.45, hold),
