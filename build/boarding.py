@@ -33,7 +33,7 @@ def adapt(cabin, clip, names, times, turns, way):
 
     def rotate(joint, axis, degrees):
         i = names.index(joint)
-        delta = Rotation.from_euler(axis, degrees, degrees=True)
+        delta = Rotation.from_euler(axis, degrees[:, None], degrees=True)
         turns[:, i] = (delta * Rotation.from_quat(turns[:, i])).as_quat()
 
     way[:, 1] += lift * inside - 0.003 * duck * crossing
